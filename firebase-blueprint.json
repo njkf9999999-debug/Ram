@@ -1,0 +1,476 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator profile without PII for LINKUP discovery and profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "coverData": { "type": "string" },
+        "category": { "type": "string" },
+        "accentColorHex": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "privateAccount": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "allowMessagesFrom": { "type": "string", "enum": ["EVERYONE", "FOLLOWERS", "FRIENDS"] },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "friendsCount": { "type": "integer" },
+        "profileVisitsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "discoverable", "verified", "privateAccount", "allowMessagesFrom", "followersCount", "followingCount", "friendsCount", "profileVisitsCount", "createdAt", "updatedAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Owner-only PII and account settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "DARK", "LIGHT"] },
+        "language": { "type": "string" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFollows": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "lastSeenEnabled": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "blockedUserIds": { "type": "array" },
+        "mutedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeMode", "language", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Unique username reservation mapping username to userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "Creator Link Hub entry with click analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "platform": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "clicksCount": { "type": "integer" },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "platform", "title", "url", "orderIndex", "clicksCount", "discoverable", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Feed post supporting photos, videos, reels, text, smart link previews, and polls.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "postType": { "type": "string", "enum": ["PHOTO", "VIDEO", "TEXT", "LINK", "POLL", "REEL"] },
+        "caption": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "linkPlatform": { "type": "string" },
+        "linkTitle": { "type": "string" },
+        "linkDescription": { "type": "string" },
+        "linkThumbnail": { "type": "string" },
+        "linkChannelName": { "type": "string" },
+        "linkChannelAvatar": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "mentions": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS", "FRIENDS", "PRIVATE"] },
+        "groupId": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollVoteCounts": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorVerified", "postType", "caption", "visibility", "likesCount", "commentsCount", "viewsCount", "savesCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorUsername", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "User like marker on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Single vote marker preventing duplicate voting.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "optionIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "optionIndex", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Directional follow relationship.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request between two users.",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "fromAvatar": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "toName": { "type": "string" },
+        "toUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "fromName", "fromUsername", "toUserId", "toName", "toUsername", "status", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Mutual friendship record.",
+      "type": "object",
+      "properties": {
+        "userIds": { "type": "array" },
+        "userA": { "type": "string" },
+        "userB": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userIds", "userA", "userB", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Real-time 1-on-1 or group chat thread.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "groupChat": { "type": "boolean" },
+        "title": { "type": "string" },
+        "groupId": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "memberNames": { "type": "object" },
+        "memberAvatars": { "type": "object" },
+        "unreadCounts": { "type": "object" },
+        "typingUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "groupChat", "lastMessage", "lastSenderId", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "voiceDurationSec": { "type": "integer" },
+        "replyToMessageId": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "reactions": { "type": "object" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "senderName", "text", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour expiring photo or video-link story.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO_LINK"] },
+        "caption": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "FRIENDS"] },
+        "viewCount": { "type": "integer" },
+        "viewerUids": { "type": "array" },
+        "reactionsCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "mediaData", "mediaType", "visibility", "viewCount", "reactionsCount", "expiresAt", "createdAt"]
+    },
+    "CommunityGroup": {
+      "title": "CommunityGroup",
+      "description": "Community or creator group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "coverData": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "category": { "type": "string" },
+        "privacy": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "discoverable": { "type": "boolean" },
+        "membersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "ownerId", "ownerName", "category", "privacy", "discoverable", "membersCount", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership record inside a community group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MEMBER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "username", "displayName", "role", "status", "joinedAt"]
+    },
+    "GroupPost": {
+      "title": "GroupPost",
+      "description": "Discussion post inside a community group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "authorId", "authorName", "authorUsername", "text", "likesCount", "createdAt"]
+    },
+    "SavedCollection": {
+      "title": "SavedCollection",
+      "description": "User collection for organizing saved posts and links.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Saved post, link, or creator reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "collectionId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["POST", "PROFILE"] },
+        "targetId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "collectionId", "itemType", "targetId", "title", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Real-time notification for social interactions.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorAvatar": { "type": "string" },
+        "type": { "type": "string" },
+        "targetId": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User or content moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "USER", "GROUP", "MESSAGE"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "REVIEWED", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Creator account verification request reviewed by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "category": { "type": "string" },
+        "reason": { "type": "string" },
+        "portfolioUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "REVOKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "category", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public creator profiles without PII"
+    },
+    "/public_profiles/{userId}/social_links/{linkId}": {
+      "schema": { "$ref": "#/entities/SocialLink" },
+      "description": "Creator Link Hub links"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user account, PII, and preferences"
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/SavedCollection" },
+      "description": "Saved post collections"
+    },
+    "/users/{userId}/saved_posts/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Saved posts and creator bookmarks"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique username index"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Social posts, videos, reels, link previews, and polls"
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Post likes"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Post comments"
+    },
+    "/posts/{postId}/poll_votes/{userId}": {
+      "schema": { "$ref": "#/entities/PollVote" },
+      "description": "Single-vote enforcement records for polls"
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Follow relationships"
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Mutual friendships"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "1-on-1 and group chat conversations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour expiring stories"
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/CommunityGroup" },
+      "description": "Community groups"
+    },
+    "/groups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Group memberships"
+    },
+    "/groups/{groupId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/GroupPost" },
+      "description": "Group discussion posts"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Content and account moderation reports"
+    },
+    "/verification_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Verified creator requests"
+    }
+  }
+}

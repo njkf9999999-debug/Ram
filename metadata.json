@@ -1,0 +1,6 @@
+{
+  "name": "LINKUP",
+  "description": "All-in-one social media and creator networking platform with real-time feeds, smart link previews, messaging, stories, groups, link hubs, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
